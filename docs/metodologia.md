@@ -22,7 +22,7 @@ A população residente é obtida na API SIDRA do IBGE, tabela 6579, variável 9
 
 ## 3. Padronização geográfica
 
-Os códigos municipais usados nas fontes têm formatos com seis ou sete dígitos. O processo normaliza o código como texto e extrai os dois primeiros dígitos, correspondentes ao código da UF. Os códigos são mapeados para as 27 unidades da Federação e suas cinco regiões. Registros sem código municipal utilizável não são atribuídos a uma UF por aproximação.
+Os códigos municipais usados nas fontes têm formatos com seis ou sete dígitos. O processo normaliza o código como texto e extrai os dois primeiros dígitos, correspondentes ao código da UF. Os códigos são mapeados para as 27 unidades da Federação e suas cinco regiões. Registros sem código municipal utilizável são preservados na categoria “Não informada”; não são atribuídos a uma UF por aproximação. As medidas de taxa excluem essa categoria, pois ela não possui denominador populacional correspondente.
 
 ## 4. Classificação CID-10
 
