@@ -1,0 +1,22 @@
+{
+  "name": "Saúde Pública — SUS",
+  "dataColors": [
+    "#123B5D",
+    "#0F8B8D",
+    "#F4A259",
+    "#7A6FF0",
+    "#D95D39",
+    "#6C9A8B",
+    "#7B8794",
+    "#D6A84F"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1F2933",
+  "tableAccent": "#0F8B8D",
+  "good": "#2E8B57",
+  "neutral": "#D6A84F",
+  "bad": "#C84C4C",
+  "maximum": "#123B5D",
+  "center": "#E6EEF2",
+  "minimum": "#FFFFFF"
+}
