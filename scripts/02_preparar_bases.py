@@ -49,8 +49,9 @@ def validar_tabela(df: pd.DataFrame, nome: str) -> None:
         raise ValueError(f"{nome}: há combinações duplicadas na granularidade definida.")
     if df["quantidade"].isna().any() or (df["quantidade"] < 0).any():
         raise ValueError(f"{nome}: quantidade nula ou negativa.")
-    if not df["uf"].isin([info[0] for info in UF_BY_CODE.values()]).all():
-        raise ValueError(f"{nome}: há códigos de UF fora das 27 unidades da Federação.")
+    ufs_validas = [info[0] for info in UF_BY_CODE.values()] + ["Não informada"]
+    if not df["uf"].isin(ufs_validas).all():
+        raise ValueError(f"{nome}: há códigos de UF não reconhecidos na tabela final.")
 
 
 def main() -> None:
@@ -73,10 +74,13 @@ def main() -> None:
     if populacao.duplicated(["ano", "uf"]).any() or (populacao["populacao"] <= 0).any():
         raise ValueError("Tabela populacional com chaves duplicadas ou população não positiva.")
 
-    dimensao_uf = pd.DataFrame([
-        {"uf": dados[0], "unidade_federativa": dados[1], "regiao": dados[2]}
-        for _, dados in sorted(UF_BY_CODE.items())
-    ])
+    dimensao_uf = pd.DataFrame(
+        [
+            {"uf": dados[0], "unidade_federativa": dados[1], "regiao": dados[2]}
+            for _, dados in sorted(UF_BY_CODE.items())
+        ]
+        + [{"uf": "Não informada", "unidade_federativa": "Não informada", "regiao": "Não classificada"}]
+    )
     arquivos_saida = {
         "obitos_uf_ano_cid_sexo.csv": obitos,
         "internacoes_uf_ano_cid_sexo.csv": aih,
