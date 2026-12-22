@@ -2,7 +2,7 @@
 
 Projeto de análise de dados de saúde pública com foco na evolução dos óbitos e dos registros de internação financiados pelo Sistema Único de Saúde (SUS), com recortes por Unidade da Federação, sexo e capítulo da CID-10. O projeto combina dados do Sistema de Informações sobre Mortalidade (SIM), do Sistema de Informações Hospitalares do SUS (SIH/SUS) e denominadores populacionais do IBGE.
 
-> **Escopo e transparência:** este repositório contém a estrutura analítica, o processo reproduzível de coleta e preparação, testes automatizados, especificação do modelo e medidas DAX/Power Query. Os microdados oficiais não são versionados no GitHub. As tabelas finais são geradas localmente após a coleta; nenhum número demonstrativo ou dado sintético é apresentado como estatística oficial. O arquivo PBIX ainda precisa ser montado no Power BI Desktop seguindo o modelo documentado.
+> **Escopo e transparência:** este repositório contém a estrutura analítica, o processo reproduzível de coleta e preparação, testes automatizados, especificação do modelo e medidas DAX/Power Query. Os microdados oficiais não são versionados no GitHub. A automação publica apenas tabelas agregadas para o snapshot de 2024, geradas após a coleta; nenhum número demonstrativo ou dado sintético é apresentado como estatística oficial. O arquivo PBIX ainda precisa ser montado no Power BI Desktop seguindo o modelo documentado.
 
 ## Objetivo de negócio
 
@@ -33,7 +33,7 @@ O dashboard é descritivo e exploratório. Ele não estima risco individual, nã
 
 ## Escopo analítico
 
-- **Cobertura de eventos:** 2019 a 2024, por UF. Os anos podem ser alterados na execução da coleta.
+- **Cobertura automatizada publicada:** snapshot inicial de 2024, em todas as 27 UFs. A coleta local pode ser ampliada para 2019 a 2024 com os parâmetros do script, respeitando capacidade de processamento.
 - **Mortalidade:** apenas óbitos não fetais (TIPOBITO = 2), agrupados pelo ano da data do óbito (DTOBITO).
 - **Internações:** registros dos arquivos AIH Reduzida (RD), agrupados pelo ano de competência (ANO_CMPT). Cada linha contabilizada representa um registro de AIH no arquivo processado — não uma pessoa única.
 - **Geografia:** UF de residência, obtida pelos dois primeiros dígitos do código do município de residência (CODMUNRES no SIM e MUNIC_RES no SIH). Isso evita misturar residência com local de atendimento. Registros sem código válido permanecem em “Não informada”, sem atribuição territorial artificial; eles não entram nas taxas por falta de denominador.
@@ -126,3 +126,10 @@ Limitações e decisões de interpretação estão documentadas em [docs/metodol
 As bases do SIM e SIH/SUS possuem objetivos operacionais, fluxos de atualização e unidades de registro diferentes. Comparar seus totais diretamente pode induzir conclusões incorretas. O SIH/SUS cobre a produção hospitalar financiada pelo SUS; não representa todas as internações realizadas no país nem o universo completo de pacientes. A qualidade, a cobertura e a oportunidade dos registros podem variar entre locais e períodos.
 
 Este projeto é uma análise descritiva de dados públicos e não substitui avaliação epidemiológica, investigação clínica ou decisão de gestão baseada em múltiplas fontes.
+
+
+## Atualização automatizada de dados reais
+
+O workflow `.github/workflows/atualizar-dados.yml` coleta o SIM e o SIH/SUS com PySUS a partir das fontes públicas oficiais e consulta população pela API oficial do IBGE/SIDRA. O recorte de execução publicado inicialmente é 2024 e abrange todas as 27 UFs. Em seguida, agrega os registros por ano, UF, capítulo CID-10 e sexo e valida as tabelas. Apenas arquivos agregados, relatórios e manifesto de execução são versionados.
+
+Consulte [data/attribution.md](data/attribution.md) para a procedência das fontes e [data/processed/README.md](data/processed/README.md) para o conteúdo das tabelas publicadas.
