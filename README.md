@@ -36,7 +36,7 @@ O dashboard é descritivo e exploratório. Ele não estima risco individual, nã
 - **Cobertura de eventos:** 2019 a 2024, por UF. Os anos podem ser alterados na execução da coleta.
 - **Mortalidade:** apenas óbitos não fetais (TIPOBITO = 2), agrupados pelo ano da data do óbito (DTOBITO).
 - **Internações:** registros dos arquivos AIH Reduzida (RD), agrupados pelo ano de competência (ANO_CMPT). Cada linha contabilizada representa um registro de AIH no arquivo processado — não uma pessoa única.
-- **Geografia:** UF de residência, obtida pelos dois primeiros dígitos do código do município de residência (CODMUNRES no SIM e MUNIC_RES no SIH). Isso evita misturar residência com local de atendimento.
+- **Geografia:** UF de residência, obtida pelos dois primeiros dígitos do código do município de residência (CODMUNRES no SIM e MUNIC_RES no SIH). Isso evita misturar residência com local de atendimento. Registros sem código válido permanecem em “Não informada”, sem atribuição territorial artificial.
 - **Causas:** capítulo da CID-10 derivado da causa básica no SIM e do diagnóstico principal no SIH. Os dois conceitos são mantidos separados no modelo e não devem ser interpretados como equivalentes.
 - **Denominador:** a consulta automatizada à tabela SIDRA 6579 utiliza os anos 2019, 2020, 2021 e 2024, períodos disponibilizados para a série consultada. Taxas não são calculadas para anos sem denominador nessa tabela; não há interpolação ou preenchimento artificial de 2022 e 2023.
 
