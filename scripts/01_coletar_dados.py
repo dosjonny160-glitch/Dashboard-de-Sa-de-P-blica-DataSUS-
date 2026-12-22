@@ -6,6 +6,7 @@ import argparse
 import json
 import logging
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -18,6 +19,27 @@ from saude_publica.populacao import salvar_populacao  # noqa: E402
 from saude_publica.transform import UF_BY_CODE  # noqa: E402
 
 LOGGER = logging.getLogger("coleta_datasus")
+
+
+def executar_com_retry(operacao, sistema: str, uf: str, ano: int, tentativas: int = 4):
+    """Repete downloads oficiais interrompidos; os Parquets concluídos permitem retomar."""
+    ultimo_erro = None
+    for tentativa in range(1, tentativas + 1):
+        try:
+            return operacao()
+        except Exception as exc:
+            ultimo_erro = exc
+            if tentativa == tentativas:
+                break
+            espera = min(20, 3 * (2 ** (tentativa - 1)))
+            LOGGER.warning(
+                "Falha transitória %s/%s/%s (tentativa %s/%s): %s. Nova tentativa em %ss.",
+                sistema, uf, ano, tentativa, tentativas, exc, espera,
+            )
+            time.sleep(espera)
+    raise RuntimeError(
+        f"Download oficial falhou após {tentativas} tentativas ({sistema}, {uf}, {ano})."
+    ) from ultimo_erro
 
 
 def salvar_parquet(dados: pd.DataFrame, destino: Path) -> None:
@@ -56,14 +78,17 @@ def coletar(args: argparse.Namespace) -> int:
                 try:
                     LOGGER.info("Coletando %s | %s | %s", sistema, uf, ano)
                     if sistema == "SIM":
-                        dados = pysus.ftp.sim(state=uf, year=ano, source="origin", as_dataframe=True)
+                        dados = executar_com_retry(\n                            lambda: pysus.ftp.sim(state=uf, year=ano, source="origin", as_dataframe=True),\n                            sistema, uf, ano,\n                        )
                     else:
-                        dados = pysus.ftp.sih(
-                            state=uf,
-                            year=ano,
-                            month=list(range(1, 13)),
-                            source="origin",
-                            as_dataframe=True,
+                        dados = executar_com_retry(
+                            lambda: pysus.ftp.sih(
+                                state=uf,
+                                year=ano,
+                                month=list(range(1, 13)),
+                                source="origin",
+                                as_dataframe=True,
+                            ),
+                            sistema, uf, ano,
                         )
                     salvar_parquet(dados, destino)
                     manifest["arquivos"].append({
