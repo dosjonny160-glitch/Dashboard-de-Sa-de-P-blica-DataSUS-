@@ -43,7 +43,8 @@ VAR AnosComPopulacao = VALUES ( FatoPopulacao[ano] )
 RETURN
     CALCULATE (
         [Total de óbitos],
-        TREATAS ( AnosComPopulacao, DimAno[Ano] )
+        TREATAS ( AnosComPopulacao, DimAno[Ano] ),
+        KEEPFILTERS ( DimUF[uf] <> "Não informada" )
     )
 
 Registros de AIH em anos com denominador =
@@ -51,7 +52,8 @@ VAR AnosComPopulacao = VALUES ( FatoPopulacao[ano] )
 RETURN
     CALCULATE (
         [Total de registros de AIH],
-        TREATAS ( AnosComPopulacao, DimAno[Ano] )
+        TREATAS ( AnosComPopulacao, DimAno[Ano] ),
+        KEEPFILTERS ( DimUF[uf] <> "Não informada" )
     )
 
 Taxa bruta de mortalidade (por 100 mil) =
