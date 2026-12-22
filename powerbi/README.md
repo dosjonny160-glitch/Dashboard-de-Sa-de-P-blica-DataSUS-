@@ -50,5 +50,6 @@ Não crie relacionamento entre as duas tabelas fato. Não relacione população 
 3. As taxas são brutas, não padronizadas por idade. Não comparar UFs sem considerar diferenças demográficas e de completude.
 4. Não interpretar registros de AIH como pacientes únicos.
 5. Não usar taxa por sexo: a população de referência não está desagregada por sexo.
+6. Registros sem UF de residência válida permanecem na categoria “Não informada” nas contagens; as medidas de taxa excluem essa categoria, pois não há denominador populacional associado.
 
 O arquivo de medidas está em dax/medidas.dax e os exemplos de importação estão em power_query/README.md.
