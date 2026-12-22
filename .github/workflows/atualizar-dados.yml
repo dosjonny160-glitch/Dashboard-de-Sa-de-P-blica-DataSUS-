@@ -31,7 +31,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
           pip install pytest ruff
-      - name: Coletar SIM, SIH/SUS e população IBGE
+      - name: Coletar SIM, SIH/SUS e população IBGE com retentativas e retomada
         run: python scripts/01_coletar_dados.py --anos 2024 --sistema ambos
       - name: Agregar por ano, UF, CID-10 e sexo
         run: python scripts/02_preparar_bases.py
