@@ -62,7 +62,7 @@ def _uf_por_codigo_municipal(serie: pd.Series) -> pd.Series:
     codigo = serie.astype("string").str.replace(r"\D", "", regex=True).str.zfill(6)
     cod_uf = codigo.str[:2]
     mapa = {codigo: dados[0] for codigo, dados in UF_BY_CODE.items()}
-    return cod_uf.map(mapa).astype("string")
+    return cod_uf.map(mapa).fillna("Não informada").astype("string")
 
 
 def _padronizar_sexo(serie: pd.Series) -> pd.Series:
@@ -137,7 +137,8 @@ def _agrupar(
     })
     base = base.dropna(subset=["ano", "uf"])
     base["ano"] = base["ano"].astype("int16")
-    base = base[base["uf"].isin({dados[0] for dados in UF_BY_CODE.values()})]
+    ufs_validas = {dados[0] for dados in UF_BY_CODE.values()} | {"Não informada"}
+    base = base[base["uf"].isin(ufs_validas)]
     resultado = (
         base.groupby(OUTPUT_COLUMNS[:-1], dropna=False)
         .size()
