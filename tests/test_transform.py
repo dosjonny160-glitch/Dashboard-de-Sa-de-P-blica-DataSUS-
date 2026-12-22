@@ -58,3 +58,13 @@ def test_transformar_sim_falha_quando_tipo_obito_nao_existe():
     })
     with pytest.raises(ValueError, match="TIPOBITO"):
         transformar_sim(bruto)
+
+
+def test_registros_sem_municipio_de_residencia_sao_preservados():
+    bruto = pd.DataFrame({
+        "DTOBITO": ["01012019"], "CODMUNRES": [None],
+        "CAUSABAS": ["I10"], "SEXO": [1], "TIPOBITO": [2],
+    })
+    tratado = transformar_sim(bruto)
+    assert tratado.loc[0, "uf"] == "Não informada"
+    assert tratado.loc[0, "quantidade"] == 1
