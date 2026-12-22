@@ -1,3 +1,5 @@
 # Dados brutos
 
-Os arquivos SIM e SIH/SUS coletados pelo script scripts/01_coletar_dados.py são armazenados nesta pasta em Parquet, organizados por sistema, ano e UF. Os arquivos não são versionados no Git por tamanho e para manter o repositório focado em código e documentação. Consulte o manifesto local manifesto_coleta.json para conferir a cobertura e eventuais falhas.
+Os arquivos oficiais do SIM e SIH/SUS são obtidos pelo PySUS nos repositórios públicos do DATASUS. A população é consultada pela API oficial do IBGE/SIDRA. Os microdados permanecem locais/temporários e não são versionados no GitHub.
+
+A execução automatizada publica apenas tabelas agregadas e um manifesto de coleta sem conteúdo individual. Consulte [data/attribution.md](../attribution.md).
