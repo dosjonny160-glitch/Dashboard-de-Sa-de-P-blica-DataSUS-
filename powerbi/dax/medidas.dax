@@ -1,0 +1,84 @@
+/*
+  MODELO: FatoObitos, FatoInternacoes, FatoPopulacao, DimUF, DimAno, DimCID, DimSexo
+  Relacionamentos: dimensões 1:* para fatos; direção de filtro única.
+  FatoPopulacao não tem abertura por CID-10 nem por sexo.
+*/
+
+DimAno =
+DISTINCT (
+    UNION (
+        SELECTCOLUMNS ( FatoObitos, "Ano", FatoObitos[ano] ),
+        SELECTCOLUMNS ( FatoInternacoes, "Ano", FatoInternacoes[ano] ),
+        SELECTCOLUMNS ( FatoPopulacao, "Ano", FatoPopulacao[ano] )
+    )
+)
+
+DimCID =
+DISTINCT (
+    UNION (
+        SELECTCOLUMNS ( FatoObitos, "Capitulo", FatoObitos[capitulo_cid10] ),
+        SELECTCOLUMNS ( FatoInternacoes, "Capitulo", FatoInternacoes[capitulo_cid10] )
+    )
+)
+
+DimSexo =
+DISTINCT (
+    UNION (
+        SELECTCOLUMNS ( FatoObitos, "Sexo", FatoObitos[sexo] ),
+        SELECTCOLUMNS ( FatoInternacoes, "Sexo", FatoInternacoes[sexo] )
+    )
+)
+
+Total de óbitos =
+SUM ( FatoObitos[quantidade] )
+
+Total de registros de AIH =
+SUM ( FatoInternacoes[quantidade] )
+
+População de referência (pessoas-ano) =
+SUM ( FatoPopulacao[populacao] )
+
+Óbitos em anos com denominador =
+VAR AnosComPopulacao = VALUES ( FatoPopulacao[ano] )
+RETURN
+    CALCULATE (
+        [Total de óbitos],
+        TREATAS ( AnosComPopulacao, DimAno[Ano] )
+    )
+
+Registros de AIH em anos com denominador =
+VAR AnosComPopulacao = VALUES ( FatoPopulacao[ano] )
+RETURN
+    CALCULATE (
+        [Total de registros de AIH],
+        TREATAS ( AnosComPopulacao, DimAno[Ano] )
+    )
+
+Taxa bruta de mortalidade (por 100 mil) =
+IF (
+    ISFILTERED ( DimSexo[Sexo] ),
+    BLANK (),
+    DIVIDE (
+        [Óbitos em anos com denominador],
+        [População de referência (pessoas-ano)]
+    ) * 100000
+)
+
+Registros de AIH por mil habitantes =
+IF (
+    ISFILTERED ( DimSexo[Sexo] ),
+    BLANK (),
+    DIVIDE (
+        [Registros de AIH em anos com denominador],
+        [População de referência (pessoas-ano)]
+    ) * 1000
+)
+
+Anos com população disponível =
+CONCATENATEX (
+    VALUES ( FatoPopulacao[ano] ),
+    FatoPopulacao[ano],
+    ", ",
+    FatoPopulacao[ano],
+    ASC
+)
