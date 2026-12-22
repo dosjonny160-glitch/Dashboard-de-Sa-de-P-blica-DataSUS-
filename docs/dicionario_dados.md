@@ -9,7 +9,7 @@ As tabelas abaixo são produzidas pelos scripts de preparação. Os nomes de cam
 | Campo | Tipo | Definição |
 |---|---|---|
 | ano | inteiro | Ano extraído de DTOBITO, data do óbito. |
-| uf | texto | Sigla da UF derivada do município de residência (CODMUNRES). |
+| uf | texto | Sigla da UF derivada do município de residência (CODMUNRES); registros sem código válido permanecem em “Não informada”. |
 | capitulo_cid10 | texto | Capítulo CID-10 derivado da causa básica (CAUSABAS). |
 | sexo | texto | Masculino, Feminino ou Ignorado/não informado, conforme código original. |
 | quantidade | inteiro | Quantidade de registros não fetais agregados. |
@@ -21,7 +21,7 @@ As tabelas abaixo são produzidas pelos scripts de preparação. Os nomes de cam
 | Campo | Tipo | Definição |
 |---|---|---|
 | ano | inteiro | Ano de competência (ANO_CMPT) do arquivo SIH/RD. |
-| uf | texto | Sigla da UF derivada do município de residência (MUNIC_RES). |
+| uf | texto | Sigla da UF derivada do município de residência (MUNIC_RES); registros sem código válido permanecem em “Não informada”. |
 | capitulo_cid10 | texto | Capítulo CID-10 derivado do diagnóstico principal (DIAG_PRINC). |
 | sexo | texto | Masculino, Feminino ou Ignorado/não informado. |
 | quantidade | inteiro | Quantidade de linhas/registros de AIH agregados; não equivale a pacientes únicos. |
