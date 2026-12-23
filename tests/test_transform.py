@@ -68,3 +68,31 @@ def test_registros_sem_municipio_de_residencia_sao_preservados():
     tratado = transformar_sim(bruto)
     assert tratado.loc[0, "uf"] == "Não informada"
     assert tratado.loc[0, "quantidade"] == 1
+
+
+
+def test_classificar_cid10_d49_permanece_no_capitulo_de_neoplasias():
+    assert classificar_cid10("D49") == "II — Neoplasias"
+
+
+def test_transformar_sim_rejeita_data_de_obito_invalida():
+    bruto = pd.DataFrame({
+        "DTOBITO": ["data inválida"],
+        "CODMUNRES": ["230440"],
+        "CAUSABAS": ["I10"],
+        "SEXO": [1],
+        "TIPOBITO": [2],
+    })
+    with pytest.raises(ValueError, match="sem data de óbito válida"):
+        transformar_sim(bruto)
+
+
+def test_transformar_sih_rejeita_ano_de_competencia_invalido():
+    bruto = pd.DataFrame({
+        "ANO_CMPT": ["ano"],
+        "MUNIC_RES": ["230440"],
+        "DIAG_PRINC": ["I10"],
+        "SEXO": [1],
+    })
+    with pytest.raises(ValueError, match="sem ano de referência válido"):
+        transformar_sih(bruto)
