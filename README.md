@@ -2,7 +2,7 @@
 
 Projeto de análise de dados de saúde pública com foco na evolução dos óbitos e dos registros de internação financiados pelo Sistema Único de Saúde (SUS), com recortes por Unidade da Federação, sexo e capítulo da CID-10. O projeto combina dados do Sistema de Informações sobre Mortalidade (SIM), do Sistema de Informações Hospitalares do SUS (SIH/SUS) e denominadores populacionais do IBGE.
 
-> **Escopo e transparência:** este repositório contém a estrutura analítica, o processo reproduzível de coleta e preparação, testes automatizados, especificação do modelo e medidas DAX/Power Query. Os microdados oficiais não são versionados no GitHub. A automação publica apenas tabelas agregadas para o snapshot de 2024, geradas após a coleta; nenhum número demonstrativo ou dado sintético é apresentado como estatística oficial. O arquivo PBIX ainda precisa ser montado no Power BI Desktop seguindo o modelo documentado.
+> **Status de entrega:** o repositório contém a estrutura analítica, o processo reproduzível de coleta e preparação, testes automatizados, especificação do modelo e medidas DAX/Power Query. Os microdados oficiais não são versionados no GitHub. A última execução nacional registrada foi interrompida durante a coleta, antes da agregação e publicação; portanto, ainda não há tabelas agregadas oficiais publicadas neste repositório. Nenhum número demonstrativo ou dado sintético é apresentado como estatística oficial. O arquivo PBIX também ainda precisa ser montado e validado no Power BI Desktop.
 
 ## Objetivo de negócio
 
@@ -90,7 +90,7 @@ python scripts/01_coletar_dados.py --ufs CE --anos 2019 2020 2021 2024
 python scripts/02_preparar_bases.py
 ~~~
 
-A coleta nacional pode exigir espaço em disco e processamento significativos, pois o SIH/SUS é disponibilizado em arquivos mensais por UF. O manifesto data/raw/manifesto_coleta.json registra arquivos coletados e falhas. Uma coleta parcial retorna código de saída diferente de zero; corrija a conectividade ou a origem e execute novamente. Arquivos já existentes são preservados, a menos que --sobrescrever seja informado.
+A coleta nacional pode exigir espaço em disco e processamento significativos, pois o SIH/SUS é disponibilizado em arquivos mensais por UF. O manifesto `data/raw/manifesto_coleta.json` registra arquivos coletados e falhas. Uma coleta parcial retorna código de saída diferente de zero; corrija a conectividade ou a origem e execute novamente. Arquivos já existentes são preservados, a menos que `--sobrescrever` seja informado. Até a conclusão bem-sucedida da coleta e da etapa de agregação, os arquivos de saída descritos abaixo são o contrato esperado do pipeline, não resultados publicados.
 
 ## Saídas para o Power BI
 
@@ -130,6 +130,6 @@ Este projeto é uma análise descritiva de dados públicos e não substitui aval
 
 ## Atualização automatizada de dados reais
 
-O workflow `.github/workflows/atualizar-dados.yml` coleta o SIM e o SIH/SUS com PySUS a partir das fontes públicas oficiais e consulta população pela API oficial do IBGE/SIDRA. O recorte de execução publicado inicialmente é 2024 e abrange todas as 27 UFs. Em seguida, agrega os registros por ano, UF, capítulo CID-10 e sexo e valida as tabelas. Apenas arquivos agregados, relatórios e manifesto de execução são versionados.
+O workflow `.github/workflows/atualizar-dados.yml` foi configurado para coletar SIM e SIH/SUS com PySUS a partir das fontes públicas oficiais e consultar população pela API oficial do IBGE/SIDRA. O recorte inicial é 2024, para todas as 27 UFs. A execução mais recente foi interrompida na etapa de coleta; as etapas de agregação, validação e publicação não foram executadas. Assim, o pipeline ainda não tem um snapshot nacional concluído. Quando a execução terminar com sucesso, somente tabelas agregadas, relatórios e manifesto de execução serão versionados.
 
 Consulte [data/attribution.md](data/attribution.md) para a procedência das fontes e [data/processed/README.md](data/processed/README.md) para o conteúdo das tabelas publicadas.
