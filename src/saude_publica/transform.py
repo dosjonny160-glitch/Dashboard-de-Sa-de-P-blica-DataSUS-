@@ -81,7 +81,7 @@ def classificar_cid10(valor: object) -> str:
 
     if letra in {"A", "B"}:
         return "I — Algumas doenças infecciosas e parasitárias"
-    if letra == "C" or (letra == "D" and numero <= 48):
+    if letra == "C" or (letra == "D" and numero <= 49):
         return "II — Neoplasias"
     if letra == "D" and 50 <= numero <= 89:
         return "III — Doenças do sangue e dos órgãos hematopoéticos"
@@ -164,6 +164,11 @@ def transformar_sim(df: pd.DataFrame) -> pd.DataFrame:
     tipo = df[tipo_col].astype("string").str.strip().str.replace(r"\.0$", "", regex=True)
     nao_fetal = df.loc[tipo.eq("2")].copy()
     datas = _parsear_data_datasus(nao_fetal[data_col])
+    if datas.isna().any():
+        quantidade = int(datas.isna().sum())
+        raise ValueError(
+            f"SIM contém {quantidade} registro(s) não fetal(is) sem data de óbito válida."
+        )
     anos = datas.dt.year
     ufs = _uf_por_codigo_municipal(nao_fetal[municipio_col])
     return _agrupar(anos, ufs, nao_fetal[causa_col], nao_fetal[sexo_col])
@@ -185,5 +190,10 @@ def transformar_sih(df: pd.DataFrame) -> pd.DataFrame:
         data_col = _coluna(df, ["DT_INTER", "DTINTERN"], "SIH/SUS")
         anos = _parsear_data_datasus(df[data_col]).dt.year
 
+    if anos.isna().any():
+        quantidade = int(anos.isna().sum())
+        raise ValueError(
+            f"SIH/SUS contém {quantidade} registro(s) sem ano de referência válido."
+        )
     ufs = _uf_por_codigo_municipal(df[municipio_col])
     return _agrupar(anos, ufs, df[causa_col], df[sexo_col])
