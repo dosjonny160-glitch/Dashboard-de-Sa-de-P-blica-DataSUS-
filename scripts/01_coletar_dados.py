@@ -78,7 +78,15 @@ def coletar(args: argparse.Namespace) -> int:
                 try:
                     LOGGER.info("Coletando %s | %s | %s", sistema, uf, ano)
                     if sistema == "SIM":
-                        dados = executar_com_retry(\n                            lambda: pysus.ftp.sim(state=uf, year=ano, source="origin", as_dataframe=True),\n                            sistema, uf, ano,\n                        )
+                        dados = executar_com_retry(
+                            lambda: pysus.ftp.sim(
+                                state=uf,
+                                year=ano,
+                                source="origin",
+                                as_dataframe=True,
+                            ),
+                            sistema, uf, ano,
+                        )
                     else:
                         dados = executar_com_retry(
                             lambda: pysus.ftp.sih(
