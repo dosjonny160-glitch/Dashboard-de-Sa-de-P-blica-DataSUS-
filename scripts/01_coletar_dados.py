@@ -48,7 +48,13 @@ def salvar_parquet(dados: pd.DataFrame, destino: Path) -> None:
     if dados.empty:
         raise ValueError("A origem retornou um DataFrame vazio; o arquivo não será tratado como coleta válida.")
     destino.parent.mkdir(parents=True, exist_ok=True)
-    dados.to_parquet(destino, index=False)
+    temporario = destino.with_name(f".{destino.stem}.tmp{destino.suffix}")
+    try:
+        dados.to_parquet(temporario, index=False)
+        temporario.replace(destino)
+    except Exception:
+        temporario.unlink(missing_ok=True)
+        raise
 
 
 def coletar(args: argparse.Namespace) -> int:
