@@ -53,5 +53,5 @@ jobs:
             exit 0
           fi
           git commit -m "data: publish aggregated SIM SIH and IBGE snapshot 2024"
-          git pull --rebase origin main
+          git pull --rebase -X theirs origin main
           git push origin main
